@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ m.first_name }} {{ m.last_name }}{% endblock %}
+{% block content %}
+<div class="row"><h1>{{ m.first_name }} {{ m.last_name }} {% if not m.is_active %}<span class="muted">(inactive)</span>{% endif %}</h1>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('members.edit_member', member_id=m.member_id) }}">Edit</a>
+    <form method="post" action="{{ url_for('members.toggle_active', member_id=m.member_id) }}">
+      <button>{% if m.is_active %}Deactivate{% else %}Reactivate{% endif %}</button></form>
+    <form method="post" action="{{ url_for('members.delete_member', member_id=m.member_id) }}"
+          onsubmit="return confirm('Permanently delete this member?');">
+      <button class="danger">Delete</button></form>
+  </div>
+</div>
+<dl class="details">
+  <dt>Member #</dt><dd>{{ m.member_id }}</dd>
+  <dt>Club</dt><dd>{{ m.club_name }}</dd>
+  <dt>Email</dt><dd>{{ m.email or '—' }}</dd>
+  <dt>Phone</dt><dd>{{ m.phone or '—' }}</dd>
+  <dt>Preferred contact</dt><dd>{{ m.preferred_contact }}</dd>
+  <dt>Address</dt><dd>{% if m.street %}{{ m.street }}, {{ m.city }}, {{ m.state }} {{ m.zip }}{% else %}—{% endif %}</dd>
+  <dt>Household</dt><dd>{{ m.household_id or '—' }}</dd>
+  <dt>Joined</dt><dd>{{ m.join_date }}</dd>
+</dl>
+
+<h2>Membership terms</h2>
+{% if terms %}
+<table>
+  <tr>{% for k in terms[0].keys() if k != 'member_id' %}<th>{{ k }}</th>{% endfor %}</tr>
+  {% for t in terms %}<tr>{% for k, v in t.items() if k != 'member_id' %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% else %}<p class="muted">No membership terms.</p>{% endif %}
+
+<h2>Event registrations</h2>
+{% if events %}
+<table><tr><th>Event</th><th>Date</th><th>Status</th></tr>
+  {% for e in events %}<tr><td>{{ e.title }}</td><td>{{ e.event_date }}</td><td>{{ e.status }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="muted">No registrations.</p>{% endif %}
+<p><a href="{{ url_for('members.list_members') }}">← Back to members</a></p>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="tiles">
+  <div class="tile"><span>{{ stats.active_members }}</span>Active members</div>
+  <div class="tile"><span>{{ stats.clubs }}</span>Clubs</div>
+  <div class="tile"><span>{{ stats.upcoming_events }}</span>Upcoming events</div>
+</div>
+<p class="muted">Sumedha: expand this page (money raised, renewals due, etc.).</p>
+{% endblock %}

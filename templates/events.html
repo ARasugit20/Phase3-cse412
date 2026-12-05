@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Events</h1>
+<table>
+  <tr><th>Event</th><th>Club</th><th>Date</th><th>Registered / Capacity</th></tr>
+  {% for e in events %}
+  <tr><td>{{ e.title }}</td><td>{{ e.club_name }}</td><td>{{ e.event_date }}</td>
+      <td>{{ e.registered }} / {{ e.capacity }}</td></tr>
+  {% endfor %}
+</table>
+<p class="muted">Aman: add registration, cancel, and the "event full" message here.</p>
+{% endblock %}

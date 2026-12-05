@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add member' if mode == 'new' else 'Edit member' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Add member' if mode == 'new' else 'Edit member' }}</h1>
+<form method="post" class="form">
+  <label>Club *
+    <select name="club_id" required>
+      {% for c in clubs %}<option value="{{ c.club_id }}" {% if c.club_id|string == m.club_id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select></label>
+  <label>First name *<input name="first_name" value="{{ m.first_name or '' }}" required maxlength="50"></label>
+  <label>Last name *<input name="last_name" value="{{ m.last_name or '' }}" required maxlength="50"></label>
+  <label>Email<input name="email" type="email" value="{{ m.email or '' }}"></label>
+  <label>Phone<input name="phone" value="{{ m.phone or '' }}" maxlength="20"></label>
+  <label>Preferred contact *
+    <select name="preferred_contact">
+      {% for p in ['email','phone','mail'] %}<option {% if m.preferred_contact == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select></label>
+  <fieldset><legend>Mailing address (all four or none)</legend>
+    <label>Street<input name="street" value="{{ m.street or '' }}"></label>
+    <label>City<input name="city" value="{{ m.city or '' }}"></label>
+    <label>State<input name="state" value="{{ m.state or '' }}" maxlength="2"></label>
+    <label>ZIP<input name="zip" value="{{ m.zip or '' }}" maxlength="5"></label>
+  </fieldset>
+  <label>Household (optional, same club)
+    <select name="household_id">
+      <option value="">None</option>
+      {% for h in households %}<option value="{{ h.household_id }}" {% if h.household_id|string == m.household_id|string %}selected{% endif %}>{{ h.club_name }} – {{ h.street }}</option>{% endfor %}
+    </select></label>
+  <button type="submit">Save</button>
+  <a href="{{ url_for('members.list_members') }}">Cancel</a>
+</form>
+{% endblock %}

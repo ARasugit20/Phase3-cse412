@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="row"><h1>Members</h1>
+  <a class="btn" href="{{ url_for('members.new_member') }}">+ Add member</a></div>
+
+<form class="search" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search name or email">
+  <select name="club_id">
+    <option value="">All clubs</option>
+    {% for c in clubs %}<option value="{{ c.club_id }}" {% if c.club_id|string == club_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <select name="status">
+    <option value="active" {% if status=='active' %}selected{% endif %}>Active</option>
+    <option value="inactive" {% if status=='inactive' %}selected{% endif %}>Inactive</option>
+    <option value="all" {% if status=='all' %}selected{% endif %}>All</option>
+  </select>
+  <button type="submit">Search</button>
+  <a href="{{ url_for('members.list_members') }}">Clear</a>
+</form>
+
+<p class="muted">{{ members|length }} member(s) found</p>
+<table>
+  <tr><th>#</th><th>Name</th><th>Club</th><th>Email</th><th>Phone</th><th>Prefers</th><th>Joined</th><th>Status</th></tr>
+  {% for m in members %}
+  <tr>
+    <td>{{ m.member_id }}</td>
+    <td><a href="{{ url_for('members.view_member', member_id=m.member_id) }}">{{ m.first_name }} {{ m.last_name }}</a></td>
+    <td>{{ m.club_name }}</td><td>{{ m.email or '—' }}</td><td>{{ m.phone or '—' }}</td>
+    <td>{{ m.preferred_contact }}</td><td>{{ m.join_date }}</td>
+    <td>{% if m.is_active %}Active{% else %}<span class="muted">Inactive</span>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8">No members match.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

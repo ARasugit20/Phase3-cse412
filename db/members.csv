@@ -1,0 +1,21 @@
+club_id,household_id,first_name,last_name,email,phone,street,city,state,zip,preferred_contact,join_date,pin_hash,is_active
+1,1,Maria,Garcia,maria.garcia@example.com,602-555-0101,10210 W Thunderbird Blvd,Sun City,AZ,85351,email,2019-03-12,$2b$12$pinMariaGarcia00000000000000000000000000000000000,true
+1,1,Luis,Garcia,luis.garcia@example.com,602-555-0102,10210 W Thunderbird Blvd,Sun City,AZ,85351,email,2019-03-12,$2b$12$pinLuisGarcia000000000000000000000000000000000000,true
+1,2,Dorothy,Thompson,,623-555-0110,9805 W Peoria Ave,Sun City,AZ,85351,mail,2015-06-01,,true
+1,2,Harold,Thompson,,623-555-0110,9805 W Peoria Ave,Sun City,AZ,85351,phone,2015-06-01,,true
+1,,Evelyn,Brooks,evelyn.brooks@example.com,,,,,,email,2021-01-20,$2b$12$pinEvelynBrooks0000000000000000000000000000000000,true
+1,,Walter,Kim,walter.kim@example.com,602-555-0120,,,,,email,2022-09-05,$2b$12$pinWalterKim000000000000000000000000000000000000,true
+1,,Betty,Johnson,betty.j@example.com,623-555-0133,10050 W Bell Rd,Sun City,AZ,85351,email,2018-11-15,$2b$12$pinBettyJohnson00000000000000000000000000000000000,true
+1,,George,Miller,,623-555-0140,9940 W Union Hills Dr,Sun City,AZ,85373,mail,2017-02-28,,true
+1,,Ruth,Anderson,ruth.anderson@example.com,,,,,,email,2023-04-10,$2b$12$pinRuthAnderson00000000000000000000000000000000000,true
+1,,Frank,Wilson,frank.wilson@example.com,602-555-0155,,,,,email,2016-08-22,$2b$12$pinFrankWilson000000000000000000000000000000000000,false
+1,,Shirley,Davis,shirley.davis@example.com,623-555-0160,13000 N 103rd Ave,Sun City,AZ,85351,phone,2024-01-08,$2b$12$pinShirleyDavis00000000000000000000000000000000000,true
+1,,Carl,Moore,carl.moore@example.com,,,,,,email,2025-05-30,$2b$12$pinCarlMoore000000000000000000000000000000000000,true
+2,3,Anh,Nguyen,anh.nguyen@example.com,480-555-0201,1550 S Power Rd,Mesa,AZ,85206,email,2020-02-14,$2b$12$pinAnhNguyen000000000000000000000000000000000000,true
+2,3,Minh,Nguyen,minh.nguyen@example.com,480-555-0202,1550 S Power Rd,Mesa,AZ,85206,email,2020-02-14,$2b$12$pinMinhNguyen00000000000000000000000000000000000,true
+2,4,Raj,Patel,raj.patel@example.com,480-555-0210,2233 E Brown Rd,Mesa,AZ,85213,email,2021-07-19,$2b$12$pinRajPatel0000000000000000000000000000000000000,true
+2,4,Sunita,Patel,,480-555-0211,2233 E Brown Rd,Mesa,AZ,85213,mail,2021-07-19,,true
+2,,Joan,Clark,joan.clark@example.com,480-555-0220,,,,,email,2018-10-03,$2b$12$pinJoanClark000000000000000000000000000000000000,true
+2,,Arthur,Lewis,,480-555-0230,,,,,phone,2019-12-12,,true
+2,,Helen,Young,helen.young@example.com,,,,,,email,2022-03-27,$2b$12$pinHelenYoung00000000000000000000000000000000000,true
+2,,Robert,Hall,robert.hall@example.com,480-555-0245,6800 E Main St,Mesa,AZ,85205,email,2023-08-14,$2b$12$pinRobertHall00000000000000000000000000000000000,true
