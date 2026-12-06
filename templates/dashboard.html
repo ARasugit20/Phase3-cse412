@@ -2,9 +2,23 @@
 {% block content %}
 <h1>Dashboard</h1>
 <div class="tiles">
-  <div class="tile"><span>{{ stats.active_members }}</span>Active members</div>
-  <div class="tile"><span>{{ stats.clubs }}</span>Clubs</div>
-  <div class="tile"><span>{{ stats.upcoming_events }}</span>Upcoming events</div>
+  <div class="tile"><span>{{ members }}</span>Active members</div>
+  <div class="tile"><span>{{ clubs }}</span>Clubs</div>
+  <div class="tile"><span>{{ events|length }}</span>Upcoming events</div>
+  <div class="tile"><span>${{ money }}</span>Money raised</div>
 </div>
-<p class="muted">Sumedha: expand this page (money raised, renewals due, etc.).</p>
+<p class="muted">Donations ${{ donations }} · Dues ${{ dues }} · Raffle tickets ${{ raffle }}</p>
+
+<h2>Upcoming events</h2>
+<table>
+  <tr><th>Event</th><th>Date</th><th>Club</th><th>Signed up</th></tr>
+  {% for e in events %}
+  <tr>
+    <td>{{ e.title }}</td>
+    <td>{{ e.event_date }}</td>
+    <td>{{ e.club_name }}</td>
+    <td>{{ e.signed_up }} / {{ e.capacity }}</td>
+  </tr>
+  {% endfor %}
+</table>
 {% endblock %}
