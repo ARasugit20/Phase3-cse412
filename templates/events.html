@@ -1,12 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Events</h1>
+<p>Select an event to see its roster, register a member or cancel a sign-up.</p>
 <table>
-  <tr><th>Event</th><th>Club</th><th>Date</th><th>Registered / Capacity</th></tr>
-  {% for e in events %}
-  <tr><td>{{ e.title }}</td><td>{{ e.club_name }}</td><td>{{ e.event_date }}</td>
-      <td>{{ e.registered }} / {{ e.capacity }}</td></tr>
-  {% endfor %}
+  <thead>
+    <tr><th>Event</th><th>Club</th><th>Date and time</th><th>Venue</th><th>Signed up</th></tr>
+  </thead>
+  <tbody>
+    {% for event in events %}
+    <tr>
+      <td><a href="{{ url_for('events.details', event_id=event.event_id) }}">{{ event.title }}</a></td>
+      <td>{{ event.club_name }}</td>
+      <td>{{ event.event_date.strftime('%b %d, %Y') }}<br>{{ event.event_time.strftime('%I:%M %p').lstrip('0') }}</td>
+      <td>{{ event.venue }}</td>
+      <td>{{ event.registered }}/{{ event.capacity }}{% if event.registered >= event.capacity %} <strong>Full</strong>{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No events to display.</td></tr>
+    {% endfor %}
+  </tbody>
 </table>
-<p class="muted">Aman: add registration, cancel, and the "event full" message here.</p>
 {% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('events.list_events') }}">All events</a>
+<h1>{{ event.title }}</h1>
+<p>{{ event.club_name }} &middot; {{ event.venue }}</p>
+<p>{{ event.event_date.strftime('%B %d, %Y') }} at {{ event.event_time.strftime('%I:%M %p').lstrip('0') }}</p>
+<h2>Registrations ({{ event.registered }}/{{ event.capacity }})</h2>
+{% set available = members | rejectattr('status') | list %}
+{% if event.registered >= event.capacity %}
+  <p><strong>This event is full.</strong></p>
+{% elif available %}
+  <form class="search" method="post" action="{{ url_for('events.register', event_id=event.event_id) }}">
+    <label for="member">Member</label>
+    <select id="member" name="member_id" required>
+      <option value="">Select a member</option>
+      {% for member in available %}
+      <option value="{{ member.member_id }}">{{ member.first_name }} {{ member.last_name }} (#{{ member.member_id }})</option>
+      {% endfor %}
+    </select>
+    <button>Register member</button>
+  </form>
+{% else %}
+  <p>No other active members are available to register.</p>
+{% endif %}
+<table>
+  <thead><tr><th>Member</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for member in members if member.status %}
+    <tr>
+      <td>{{ member.first_name }} {{ member.last_name }} (#{{ member.member_id }})</td>
+      <td>{{ member.status.replace('_', ' ').capitalize() }}</td>
+      <td>
+        {% if member.status == 'registered' %}
+        <form method="post" action="{{ url_for('events.cancel', event_id=event.event_id, member_id=member.member_id) }}">
+          <button class="danger" aria-label="Cancel registration for {{ member.first_name }} {{ member.last_name }}">Cancel registration</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No members have signed up yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
