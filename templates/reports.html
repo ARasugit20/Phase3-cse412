@@ -1,5 +1,80 @@
 {% extends "base.html" %}
+{% block title %}Reports | Club Membership Portal{% endblock %}
+{% macro dollars(amount) %}${{ "{:,.2f}".format(amount) }}{% endmacro %}
 {% block content %}
 <h1>Reports</h1>
-<p class="muted">Meha: add "members who have not renewed" and "fundraiser totals vs goals" here.</p>
+<form class="search" method="get" action="{{ url_for('reports.reports_home') }}" style="flex-wrap: wrap">
+  <label for="club_id">Club</label>
+  <select id="club_id" name="club_id">
+    <option value="">All clubs</option>
+    {% for club in clubs %}
+    <option value="{{ club.club_id }}"{% if club.club_id == club_id %} selected{% endif %}>{{ club.name }}</option>
+    {% endfor %}
+  </select>
+  <label for="year">Renewal year</label>
+  <select id="year" name="year">
+    {% for option in years %}
+    <option value="{{ option }}"{% if option == year %} selected{% endif %}>{{ option }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Apply filters</button>
+  <a href="{{ url_for('reports.reports_home') }}">Reset</a>
+</form>
+<p class="muted">Club applies to all three reports. Renewal year applies only to the first report.</p>
+
+<h2>Members who have not renewed for {{ year }}</h2>
+<div style="overflow-x: auto">
+<table aria-label="Members who have not renewed">
+  <thead><tr><th scope="col">Club</th><th scope="col">Member</th><th scope="col">Term status</th><th scope="col">Preferred contact</th></tr></thead>
+  <tbody>
+    {% for row in renewals %}
+    <tr>
+      <td>{{ row.club }}</td><td>{{ row.first_name }} {{ row.last_name }}</td>
+      <td>{{ row.term_status | capitalize }}</td>
+      <td>{{ row.preferred_contact | capitalize }}{% if row.how_to_reach %} ({{ row.how_to_reach }}){% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No active members are missing a renewal for these filters.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Fundraiser totals vs. goals</h2>
+<div style="overflow-x: auto">
+<table aria-label="Fundraiser totals vs. goals">
+  <thead><tr><th scope="col">Fundraiser</th><th scope="col">Club</th><th scope="col">Donations</th><th scope="col">Raffle tickets</th><th scope="col">Total raised</th><th scope="col">Goal</th><th scope="col">Goal reached</th></tr></thead>
+  <tbody>
+    {% for row in fundraisers %}
+    <tr>
+      <td>{{ row.fundraiser }}</td><td>{{ row.club }}</td><td>{{ dollars(row.donation_total) }}</td>
+      <td>{{ dollars(row.ticket_total) }}</td><td>{{ dollars(row.total_raised) }}</td>
+      <td>{{ dollars(row.goal_amount) }}</td>
+      <td>{% if row.pct_of_goal is none %}No goal{% else %}{{ row.pct_of_goal }}%{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No fundraisers match this club.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Money received by club</h2>
+<p class="muted">All recorded dues payments, raffle ticket sales, and donations, including general donations.</p>
+<div style="overflow-x: auto">
+<table aria-label="Money received by club">
+  <thead><tr><th scope="col">Club</th><th scope="col">Donations</th><th scope="col">Raffle tickets</th><th scope="col">Dues payments</th><th scope="col">Total received</th></tr></thead>
+  <tbody>
+    {% for row in club_totals %}
+    <tr>
+      <td>{{ row.club }}</td><td>{{ dollars(row.donation_total) }}</td>
+      <td>{{ dollars(row.ticket_total) }}</td><td>{{ dollars(row.dues_total) }}</td>
+      <td>{{ dollars(row.total_raised) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No clubs to display.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
 {% endblock %}
